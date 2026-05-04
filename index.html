@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRACAR IMPERIUM | Boutique de Hipercarros</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <canvas id="bg-3d"></canvas>
+
+    <!-- Navegação -->
+    <nav class="main-nav">
+        <div class="logo">BRACAR<span>IMPERIUM</span></div>
+        <div class="nav-links">
+            <a href="#estoque">Estoque</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+        </div>
+        <button class="btn-vip" onclick="openAuth()">CLUBE PRIVADO</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="reveal">EXCLUSIVIDADE <br><span class="gold-gradient">SEM LIMITES</span></h1>
+            <p>O destino final para os colecionadores de máquinas extraordinárias.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="scrollToId('estoque')">Explorar Galeria</button>
+                <button class="btn-secondary" onclick="window.open('https://wa.me/5511999999999')">Falar com Especialista</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vitrine de Veículos -->
+    <section id="estoque" class="inventory">
+        <div class="section-header">
+            <h2>Disponíveis para Reserva</h2>
+            <p>Unidades únicas com procedência garantida</p>
+        </div>
+        <div class="car-grid" id="car-list"></div>
+    </section>
+
+    <!-- Rodapé Completo -->
+    <footer id="contato">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="logo">BRACAR<span>IMPERIUM</span></div>
+                <p>A maior referência em veículos de luxo e performance da América Latina. Especialistas em importação e blindagem.</p>
+                <div class="socials">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#">Blindagem Nível IV</a></li>
+                    <li><a href="#">Consignação VIP</a></li>
+                    <li><a href="#">Importação Direta</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#">Nossa História</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Unidade São Paulo</h4>
+                <p>Av. Europa, 1200 - Jd. Europa</p>
+                <p>Seg - Sex: 09h às 19h</p>
+                <p class="phone">0800 555 9000</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Bracar Imperium - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- MODAL DE CHECKOUT / CADASTRO -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="checkout-grid">
+                <div class="checkout-form">
+                    <h3>RESERVA DE VEÍCULO</h3>
+                    <p id="selected-car-name">Carro Selecionado</p>
+                    <form id="purchase-form">
+                        <div class="input-row">
+                            <input type="text" placeholder="Nome Completo" required>
+                            <input type="text" placeholder="CPF/CNPJ" required>
+                        </div>
+                        <input type="email" placeholder="E-mail Corporativo" required>
+                        
+                        <label>OPÇÕES DE PAGAMENTO</label>
+                        <div class="payment-options">
+                            <label class="pay-item">
+                                <input type="radio" name="pay" value="pix" checked>
+                                <span><i class="fas fa-qrcode"></i> PIX (5% OFF)</span>
+                            </label>
+                            <label class="pay-item">
+                                <input type="radio" name="pay" value="card">
+                                <span><i class="fas fa-credit-card"></i> Cartão / Financiamento</span>
+                            </label>
+                            <label class="pay-item">
+                                <input type="radio" name="pay" value="crypto">
+                                <span><i class="fab fa-bitcoin"></i> Criptoativos</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-checkout">CONFIRMAR INTERESSE</button>
+                    </form>
+                </div>
+                <div class="checkout-image" id="modal-img-preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
